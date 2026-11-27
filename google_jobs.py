@@ -28,7 +28,8 @@ TOKEN_HELP = ("APIFY_TOKEN is not set. Create a token at https://console.apify.c
 DATE_POSTED = ("any", "today", "3days", "week", "month")
 EMPLOYMENT = ("any", "fulltime", "parttime", "contract", "internship")
 COVERAGE = ("fast", "standard", "max")
-CSV_FIELDS = ["title", "company", "location", "via", "postedAgo", "schedule", "salary",
+CSV_FIELDS = ["title", "company", "location", "via", "postedAgo", "postedDate", "schedule", "salary",
+              "salaryMin", "salaryMax", "salaryCurrency", "salaryPeriod", "salarySource",
               "applyUrl", "jobId", "searchQuery", "searchLocation"]
 DONE = {"SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"}
 RUN_ID_RX = re.compile(r"^[A-Za-z0-9]{17}$")

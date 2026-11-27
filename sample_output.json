@@ -5,9 +5,15 @@
     "location": "New York, NY",
     "via": "Indeed",
     "postedAgo": "2 days ago",
+    "postedDate": "2026-11-17",
     "schedule": "Full-time",
     "salary": "149K-199K a year",
     "salaryText": "149K-199K a year",
+    "salaryMin": 149000,
+    "salaryMax": 199000,
+    "salaryCurrency": "USD",
+    "salaryPeriod": "YEAR",
+    "salarySource": "listing",
     "applyUrl": "https://www.linkedin.com/jobs/view/sr-software-engineer-ai-and-observability-at-the-walt-disney-company-4491705793?utm_c…",
     "applyLinks": [
       {

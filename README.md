@@ -58,7 +58,7 @@ Get a token at [console.apify.com/settings/integrations](https://console.apify.c
 
 ## Output
 
-One object per unique job. A real row from 19 November 2026 (`sample_output.json`), with the long fields shortened (the description, highlights and URLs are cut with "…"; this job had 8 apply links, 3 shown):
+One object per unique job. A real row from 19 November 2026 (`sample_output.json`), with the long fields shortened (the description, highlights and URLs are cut with "…"; this job had 8 apply links, 3 shown). `postedDate` and the `salaryMin`…`salarySource` numbers were added to the Actor on 27 November 2026 and show what it returns for this same row:
 
 ```json
 {
@@ -67,9 +67,15 @@ One object per unique job. A real row from 19 November 2026 (`sample_output.json
   "location": "New York, NY",
   "via": "Indeed",
   "postedAgo": "2 days ago",
+  "postedDate": "2026-11-17",
   "schedule": "Full-time",
   "salary": "149K-199K a year",
   "salaryText": "149K-199K a year",
+  "salaryMin": 149000,
+  "salaryMax": 199000,
+  "salaryCurrency": "USD",
+  "salaryPeriod": "YEAR",
+  "salarySource": "listing",
   "applyUrl": "https://www.linkedin.com/jobs/view/sr-software-engineer-ai-and-observability-at-the-walt-disney-company-4491705793?utm_c…",
   "applyLinks": [
     {
@@ -122,7 +128,7 @@ One object per unique job. A real row from 19 November 2026 (`sample_output.json
 }
 ```
 
-`--csv` writes the flat columns: title, company, location, via, postedAgo, schedule, salary, applyUrl, jobId, searchQuery, searchLocation. Use JSON when you need the description, highlights or all apply links.
+`--csv` writes the flat columns: title, company, location, via, postedAgo, postedDate, schedule, salary, salaryMin, salaryMax, salaryCurrency, salaryPeriod, salarySource, applyUrl, jobId, searchQuery, searchLocation. Use JSON when you need the description, highlights or all apply links.
 
 ## What it costs
 
@@ -183,7 +189,8 @@ Prefer not to run anything locally? Apify's hosted MCP endpoint serves the same 
 
 - No Apify token, no job data: this repository cannot read Google Jobs on its own (see above).
 - Google Jobs is not served in every country; searches there return nothing and cost nothing.
-- Salary is present only when Google shows pay for the job.
+- Salary is present only when Google shows pay for the job or the description states it. `salaryMin`/`salaryMax` are numbers read from that text (`salarySource` says which); when the text can't be read reliably they are `null`. A posting that lists pay for several cities gives the first range.
+- `postedDate` is worked out from "2 days ago" and the scrape time, so it is approximate (UTC date).
 - Employment type and remote filters use Google's English filter phrases. In other languages use `--date` and put the job type in the query.
 - Google decides what it shows. Results can differ from what you see in your own browser.
 
